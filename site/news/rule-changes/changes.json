@@ -1,0 +1,518 @@
+{
+  "page": {
+    "title": "Futures Prop Firm Rule Changes (2026): Before, After, and the Math",
+    "last_checked": "2026-12-01",
+    "last_modified": "2026-12-01",
+    "firms_in_scope": [
+      "Apex Trader Funding",
+      "Topstep",
+      "MyFundedFutures",
+      "Tradeify",
+      "Take Profit Trader",
+      "Lucid Trading"
+    ],
+    "point_values": {
+      "MES": 5,
+      "MNQ": 2,
+      "ES": 50,
+      "NQ": 20
+    }
+  },
+  "events": [
+    {
+      "event_id": "2026-11-23-tpt-new-plans",
+      "sort_date": "2026-11-23",
+      "firm": "Take Profit Trader",
+      "title": "Take Profit Trader launches the Intraday, Classic and EOD plans",
+      "date_label": "Nov 23, 2026",
+      "date_of_change": "2026-11-23",
+      "date_of_change_precision": "official",
+      "date_of_change_note": "TPT: \"Starting November 23, 2026, Take Profit Trader is offering three account plans: Intraday, Classic, and EOD.\" Accounts purchased before that date are legacy accounts.",
+      "news_post": "/news/take-profit-trader-new-plans-25k-drawdown-1000-eod-daily-loss-limit/",
+      "guide": "/learn/take-profit-trader-rules-explained/"
+    },
+    {
+      "event_id": "bounded-2026-11-mff-studio-signature",
+      "sort_date": "2026-11-22",
+      "firm": "MyFundedFutures",
+      "title": "MyFundedFutures renames its Studio plans to Signature",
+      "date_label": "Not stated by the firm. Between Nov 20 and Dec 1, 2026",
+      "date_of_change": null,
+      "date_of_change_precision": "bounded",
+      "date_of_change_note": "MyFundedFutures does not publish a date for the rename. Its help-center collection was still titled \"Studio Plans\" in an Internet Archive capture of Nov 20, 2026 (9:03 AM ET) and is titled \"Signature Plans\" on Dec 1, 2026. The live Signature article's last-updated stamp is Nov 23, 2026.",
+      "news_post": null,
+      "guide": "/learn/myfundedfutures-rapid-rules-explained/"
+    },
+    {
+      "event_id": "2026-11-19-topstep-combine-parameters",
+      "sort_date": "2026-11-19",
+      "firm": "Topstep",
+      "title": "Topstep's Trading Combine Parameters page starts listing the optional Daily Loss Limit",
+      "date_label": "Nov 19, 2026 (bounded: edited after Nov 15; article stamp Nov 19)",
+      "date_of_change": "2026-11-19",
+      "date_of_change_precision": "bounded",
+      "date_of_change_note": "Topstep does not publish an effective date for this page edit. The Nov 15, 2026 archive capture shows the article stamped September 24, 2026 with no Daily Loss Limit amounts; the article's last-updated stamp is now Nov 19, 2026, 10:21 AM ET.",
+      "news_post": null,
+      "guide": "/learn/topstep-rules-explained/"
+    }
+  ],
+  "changes": [
+    {
+      "id": "2026-11-23-tpt-25k-drawdown",
+      "event_id": "2026-11-23-tpt-new-plans",
+      "status": "confirmed",
+      "firm": "Take Profit Trader",
+      "plan": "New 25K accounts: Intraday, Classic or EOD plan",
+      "field": "max_trailing_drawdown",
+      "field_label": "25K maximum trailing drawdown",
+      "who_affected": "New accounts only. Accounts bought before Nov 23, 2026 keep $1,500.",
+      "old_value": "$1,500",
+      "new_value": "$1,000",
+      "old_quotes": [
+        {
+          "text": "Max Trailing Drawdown $1,500 $2,000 $2,500 $3,000 $4,500",
+          "gloss": "Legacy table, columns $25K, $50K, $75K, $100K, $150K. The $25K value is $1,500.",
+          "source_label": "TPT: What Happens to My Existing Account?",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40824556669469-What-Happens-to-My-Existing-Account",
+          "read": "Dec 1, 2026",
+          "archived": false
+        }
+      ],
+      "new_quotes": [
+        {
+          "text": "$25K 3 contracts $1,500 $1,000",
+          "gloss": "Rule 3, drawdown by account size, $25K row: 3 contracts, $1,500 profit target, $1,000 maximum trailing drawdown.",
+          "source_label": "TPT: Rule 3",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+          "read": "Dec 1, 2026",
+          "archived": false
+        },
+        {
+          "text": "Legacy Classic $25K Drawdown $1,500 $1,000",
+          "gloss": "TPT's own comparison line: legacy $1,500, Classic $1,000.",
+          "source_label": "TPT: What Happens to My Existing Account?",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40824556669469-What-Happens-to-My-Existing-Account",
+          "read": "Dec 1, 2026",
+          "archived": false
+        }
+      ],
+      "official_sources": [
+        {
+          "label": "TPT: What Happens to My Existing Account?",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40824556669469-What-Happens-to-My-Existing-Account",
+          "edited": "Nov 23, 2026"
+        },
+        {
+          "label": "TPT: Rule 3: Stay Within Your Drawdown and Daily Loss Limit",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+          "edited": "Nov 23, 2026"
+        }
+      ],
+      "date_checked": "2026-12-01",
+      "impact": {
+        "size": "1 contract",
+        "summary": "The maximum trailing drawdown is $500 smaller: $1,500 − $1,000 = $500.",
+        "rows": [
+          {
+            "label": "Reduction: $500",
+            "dollars": "$500",
+            "mes": "$500 ÷ $5 = 100 points",
+            "mnq": "$500 ÷ $2 = 250 points",
+            "es": "$500 ÷ $50 = 10 points"
+          },
+          {
+            "label": "Old cap: $1,500",
+            "dollars": "$1,500",
+            "mes": "$1,500 ÷ $5 = 300 points",
+            "mnq": "$1,500 ÷ $2 = 750 points",
+            "es": "$1,500 ÷ $50 = 30 points"
+          },
+          {
+            "label": "New cap: $1,000",
+            "dollars": "$1,000",
+            "mes": "$1,000 ÷ $5 = 200 points",
+            "mnq": "$1,000 ÷ $2 = 500 points",
+            "es": "$1,000 ÷ $50 = 20 points"
+          }
+        ],
+        "best_day_room": "Unchanged. The $1,500 profit target is the same in both Rule 3 tables, and Rule 5 (edited Sep 22, 2026, before the change) and the EOD overview both state the 50% Test consistency rule."
+      },
+      "related": {
+        "preset": "/prop-drawdown/?p=tpt-test-25k",
+        "legacy_preset": "/prop-drawdown/?p=tpt-legacy-test-25k"
+      },
+      "disagreements": [],
+      "notes": []
+    },
+    {
+      "id": "2026-11-23-tpt-150k-contracts",
+      "event_id": "2026-11-23-tpt-new-plans",
+      "status": "confirmed",
+      "firm": "Take Profit Trader",
+      "plan": "New 150K accounts: Intraday, Classic or EOD plan",
+      "field": "max_contracts",
+      "field_label": "150K maximum contracts (minis / micros)",
+      "who_affected": "New accounts only. Legacy 150K accounts keep 15 minis / 150 micros.",
+      "old_value": "15 minis / 150 micros",
+      "new_value": "12 minis / 120 micros",
+      "old_quotes": [
+        {
+          "text": "Max Contracts (Minis / Micros) 3 / 30 6 / 60 9 / 90 12 / 120 15 / 150",
+          "gloss": "Legacy table, columns $25K, $50K, $75K, $100K, $150K. The $150K value is 15 / 150.",
+          "source_label": "TPT: What Happens to My Existing Account?",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40824556669469-What-Happens-to-My-Existing-Account",
+          "read": "Dec 1, 2026",
+          "archived": false
+        }
+      ],
+      "new_quotes": [
+        {
+          "text": "$150K 12 contracts $9,000 $4,500",
+          "gloss": "Rule 3, drawdown by account size, $150K row: 12 contracts, $9,000 profit target, $4,500 maximum trailing drawdown. The legacy table on the same page reads \"$150K 15 contracts\".",
+          "source_label": "TPT: Rule 3",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+          "read": "Dec 1, 2026",
+          "archived": false
+        },
+        {
+          "text": "Max Contracts (Minis / Micros) 3 / 30 6 / 60 12 / 120",
+          "gloss": "EOD plan overview, columns $25K, $50K, $150K. The $150K value is 12 / 120.",
+          "source_label": "TPT: EOD Plan Overview & Specifications",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+          "read": "Dec 1, 2026",
+          "archived": false
+        }
+      ],
+      "official_sources": [
+        {
+          "label": "TPT: What Happens to My Existing Account?",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40824556669469-What-Happens-to-My-Existing-Account",
+          "edited": "Nov 23, 2026"
+        },
+        {
+          "label": "TPT: Rule 3: Stay Within Your Drawdown and Daily Loss Limit",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+          "edited": "Nov 23, 2026"
+        },
+        {
+          "label": "TPT: EOD Plan Overview & Specifications",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+          "edited": "Nov 23, 2026"
+        }
+      ],
+      "date_checked": "2026-12-01",
+      "impact": {
+        "size": "At the maximum size (not 1 contract: the cap itself is what changed)",
+        "summary": "The cap is 3 minis lower (15 − 12 = 3) and 30 micros lower (150 − 120 = 30). It is a size cap, not a dollar rule: TPT states no dollar loss for it.",
+        "rows": [
+          {
+            "label": "ES at the cap, per 1 point of price move",
+            "dollars": "$750 → $600 ($150 less)",
+            "mes": "n/a",
+            "mnq": "n/a",
+            "es": "15 × $50 = $750; 12 × $50 = $600"
+          },
+          {
+            "label": "NQ at the cap, per 1 point of price move",
+            "dollars": "$300 → $240 ($60 less)",
+            "mes": "n/a",
+            "mnq": "n/a",
+            "es": "15 × $20 = $300; 12 × $20 = $240"
+          },
+          {
+            "label": "Micros (MES) at the cap, per 1 point",
+            "dollars": "$750 → $600 ($150 less)",
+            "mes": "150 × $5 = $750; 120 × $5 = $600",
+            "mnq": "n/a",
+            "es": "n/a"
+          }
+        ],
+        "best_day_room": "Not applicable. This is a position-size cap, not a consistency percentage or a profit target."
+      },
+      "related": {
+        "preset": "/position-size/",
+        "legacy_preset": null
+      },
+      "disagreements": [],
+      "notes": [
+        "The per-point rows multiply TPT's stated caps by standard contract point values (ES $50, NQ $20, MES $5). They show how much price exposure the cap removes; they do not assume a stop distance."
+      ]
+    },
+    {
+      "id": "2026-11-23-tpt-eod-daily-loss-limit",
+      "event_id": "2026-11-23-tpt-new-plans",
+      "status": "confirmed",
+      "firm": "Take Profit Trader",
+      "plan": "New EOD plan: 25K, 50K and 150K",
+      "field": "daily_loss_limit",
+      "field_label": "Daily loss limit on the EOD plan",
+      "who_affected": "New EOD plan accounts only. TPT: Intraday, Classic and legacy Test accounts have no daily loss limit.",
+      "old_value": "None (legacy table)",
+      "new_value": "$500 / $1,000 / $2,500 on the EOD plan",
+      "old_quotes": [
+        {
+          "text": "Daily Loss Limit None None None None None",
+          "gloss": "Legacy table, columns $25K, $50K, $75K, $100K, $150K: none at any size.",
+          "source_label": "TPT: What Happens to My Existing Account?",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40824556669469-What-Happens-to-My-Existing-Account",
+          "read": "Dec 1, 2026",
+          "archived": false
+        }
+      ],
+      "new_quotes": [
+        {
+          "text": "Daily Loss Limit $500 $1,000 $2,500",
+          "gloss": "EOD plan overview, columns $25K, $50K, $150K.",
+          "source_label": "TPT: EOD Plan Overview & Specifications",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+          "read": "Dec 1, 2026",
+          "archived": false
+        },
+        {
+          "text": "On the EOD plan, the account also fails if you hit your daily loss limit while your balance is below the starting balance.",
+          "gloss": "Rule 3. At or above the starting balance, TPT calls it a soft breach (trade again next day); below it, a hard breach (reset needed).",
+          "source_label": "TPT: Rule 3",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+          "read": "Dec 1, 2026",
+          "archived": false
+        }
+      ],
+      "official_sources": [
+        {
+          "label": "TPT: What Happens to My Existing Account?",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40824556669469-What-Happens-to-My-Existing-Account",
+          "edited": "Nov 23, 2026"
+        },
+        {
+          "label": "TPT: EOD Plan Overview & Specifications",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications",
+          "edited": "Nov 23, 2026"
+        },
+        {
+          "label": "TPT: Rule 3: Stay Within Your Drawdown and Daily Loss Limit",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+          "edited": "Nov 23, 2026"
+        },
+        {
+          "label": "TPT: Classic vs. EOD vs. Intraday",
+          "url": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40739474201501-Classic-vs-EOD-vs-Intraday-Which-Plan-Is-Right-for-You",
+          "edited": "Nov 23, 2026"
+        }
+      ],
+      "date_checked": "2026-12-01",
+      "impact": {
+        "size": "1 contract",
+        "summary": "The EOD plan adds a daily limit in dollars. In points at 1 contract:",
+        "rows": [
+          {
+            "label": "25K: $500",
+            "dollars": "$500",
+            "mes": "$500 ÷ $5 = 100 points",
+            "mnq": "$500 ÷ $2 = 250 points",
+            "es": "$500 ÷ $50 = 10 points"
+          },
+          {
+            "label": "50K: $1,000",
+            "dollars": "$1,000",
+            "mes": "$1,000 ÷ $5 = 200 points",
+            "mnq": "$1,000 ÷ $2 = 500 points",
+            "es": "$1,000 ÷ $50 = 20 points"
+          },
+          {
+            "label": "150K: $2,500",
+            "dollars": "$2,500",
+            "mes": "$2,500 ÷ $5 = 500 points",
+            "mnq": "$2,500 ÷ $2 = 1,250 points",
+            "es": "$2,500 ÷ $50 = 50 points"
+          }
+        ],
+        "extra": "On a 25K EOD account the $500 daily limit is half of the $1,000 maximum trailing drawdown ($500 ÷ $1,000 = 50%). Below the starting balance, hitting the daily limit is a hard breach under Rule 3.",
+        "best_day_room": "Not applicable. This change does not touch a consistency percentage or a profit target."
+      },
+      "related": {
+        "preset": "/prop-drawdown/?p=tpt-test-25k",
+        "legacy_preset": null
+      },
+      "disagreements": [],
+      "notes": [
+        "TPT's plan comparison also says: \"Regardless of plan, PRO+ Development accounts have a soft/hard breach daily loss limit.\" Legacy PRO+ Development accounts keep a soft-breach-only limit. So \"none\" above describes the legacy table and the Intraday and Classic Test plans, not every account type."
+      ]
+    },
+    {
+      "id": "bounded-2026-11-mff-studio-to-signature",
+      "event_id": "bounded-2026-11-mff-studio-signature",
+      "status": "rename",
+      "firm": "MyFundedFutures",
+      "plan": "Studio #003 / #001 / #002 renamed Signature 5k / 10k / 20k",
+      "field": "plan_names",
+      "field_label": "Plan names",
+      "who_affected": "Rename only. Published rules and prices compared below are unchanged.",
+      "old_value": "Studio #003, #001, #002",
+      "new_value": "Signature 5k, 10k, 20k",
+      "old_quotes": [
+        {
+          "text": "The first two releases are Studio #001 and Studio #002.",
+          "gloss": "Studio article, archived Nov 10, 2026 (9:08 AM ET); the article's last-updated stamp then was Oct 30, 2026. The same archived article adds: \"Effective October 14th, 2026 we have now added the #003 to our Studio line up.\"",
+          "source_label": "Internet Archive capture of MyFundedFutures: Studio Plans - A Comprehensive Guide",
+          "url": "https://web.archive.org/web/20261110140819/https://help.myfundedfutures.com/en/articles/17589665-studio-plans-a-comprehensive-guide",
+          "read": "Nov 10, 2026 (archive capture)",
+          "archived": true
+        },
+        {
+          "text": "Studio Plans",
+          "gloss": "Title of the help-center collection in an Internet Archive capture of Nov 20, 2026 (9:03 AM ET).",
+          "source_label": "Internet Archive capture of the MyFundedFutures Studio Plans collection",
+          "url": "https://web.archive.org/web/20261120140356/https://help.myfundedfutures.com/en/collections/19775557-studio-plans",
+          "read": "Nov 20, 2026 (archive capture)",
+          "archived": true
+        }
+      ],
+      "new_quotes": [
+        {
+          "text": "The plans formerly released under Studio are now Signature 5k, Signature 10k and Signature 20k.",
+          "gloss": "Live Signature article, last-updated stamp Nov 23, 2026, 6:25 PM ET. The old Studio article address returns a 404 on Dec 1, 2026.",
+          "source_label": "MyFundedFutures: Signature Plans - A Comprehensive Guide",
+          "url": "https://help.myfundedfutures.com/en/articles/18543937-signature-plans-a-comprehensive-guide",
+          "read": "Dec 1, 2026",
+          "archived": false
+        }
+      ],
+      "official_sources": [
+        {
+          "label": "MyFundedFutures: Signature Plans - A Comprehensive Guide",
+          "url": "https://help.myfundedfutures.com/en/articles/18543937-signature-plans-a-comprehensive-guide",
+          "edited": "Nov 23, 2026 (last updated)"
+        }
+      ],
+      "date_checked": "2026-12-01",
+      "impact": {
+        "size": "1 micro contract",
+        "summary": "None on the published rules. We compared the Studio and Signature articles side by side. Matching by account size, Studio #003 / #001 / #002 and Signature 5k / 10k / 20k show the same account size, price, profit target, static Max Loss Limit, micro cap and Sim Funded daily profit cap. This is a name change, not a tightening or loosening.",
+        "rows": [
+          {
+            "label": "Signature 5k (Studio #003): static MLL $250",
+            "dollars": "$250",
+            "mes": "$250 ÷ $5 = 50 points",
+            "mnq": "$250 ÷ $2 = 125 points",
+            "es": "Minis not allowed"
+          },
+          {
+            "label": "Signature 10k (Studio #001): static MLL $500",
+            "dollars": "$500",
+            "mes": "$500 ÷ $5 = 100 points",
+            "mnq": "$500 ÷ $2 = 250 points",
+            "es": "Minis not allowed"
+          },
+          {
+            "label": "Signature 20k (Studio #002): static MLL $1,000",
+            "dollars": "$1,000",
+            "mes": "$1,000 ÷ $5 = 200 points",
+            "mnq": "$1,000 ÷ $2 = 500 points",
+            "es": "Minis not allowed"
+          }
+        ],
+        "extra": "These loss limits are shown for reference only; they did not change.",
+        "best_day_room": "Not applicable. The official article states no consistency rule in Evaluation or Sim Funded."
+      },
+      "related": {
+        "preset": null,
+        "legacy_preset": null
+      },
+      "disagreements": [],
+      "notes": [
+        "The Studio article also said \"Availability is limited, and each plan has a daily purchase cap.\" The Signature article does not repeat that. We did not check the sales page, so we do not list it as a rule change.",
+        "Signature is a different product from the Rapid plans in our MyFundedFutures guide. Stopline has no Signature calculator preset."
+      ]
+    },
+    {
+      "id": "2026-11-19-topstep-combine-optional-dll",
+      "event_id": "2026-11-19-topstep-combine-parameters",
+      "status": "documentation",
+      "firm": "Topstep",
+      "plan": "Trading Combine 50K, 100K and 150K: optional Daily Loss Limit",
+      "field": "optional_daily_loss_limit_listed",
+      "field_label": "Optional Daily Loss Limit on the Trading Combine Parameters page",
+      "who_affected": "Documentation change on one page. Not a new rule, and not new dollar amounts.",
+      "old_value": "Amounts not on the parameters page",
+      "new_value": "Optional $1,000 / $2,000 / $3,000 listed there",
+      "old_quotes": [
+        {
+          "text": "September 24, 2026",
+          "gloss": "The archived page (Nov 15, 2026, 1:10 AM ET) is stamped Sep 24, 2026. It has a Maximum Position Size table, but no Daily Loss Limit amounts and no \"Parameters at a glance\" table.",
+          "source_label": "Internet Archive capture of Topstep: Trading Combine Parameters",
+          "url": "https://web.archive.org/web/20261115061029/https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+          "read": "Nov 15, 2026 (archive capture)",
+          "archived": true
+        }
+      ],
+      "new_quotes": [
+        {
+          "text": "Daily Loss Limit (optional) $1,000 $2,000 $3,000",
+          "gloss": "\"Parameters at a glance\" table, columns $50K, $100K, $150K. Nearby text: \"Optional. Add it at checkout when you purchase a Trading Combine. It's fixed at purchase and can't be changed later.\"",
+          "source_label": "Topstep: Trading Combine Parameters",
+          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+          "read": "Dec 1, 2026",
+          "archived": false
+        },
+        {
+          "text": "$50K Account: $1,000 $100K Account: $2,000 $150K Account: $3,000",
+          "gloss": "Topstep's separate Daily Loss Limit article already listed these amounts in an Oct 26, 2026 archive capture (and Nov 18), when it was stamped June 30, 2026.",
+          "source_label": "Internet Archive capture of Topstep: Daily Loss Limit in the Trading Combine and Express Funded Account",
+          "url": "https://web.archive.org/web/20261026141024/https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+          "read": "Oct 26, 2026 (archive capture)",
+          "archived": true
+        }
+      ],
+      "official_sources": [
+        {
+          "label": "Topstep: Trading Combine Parameters",
+          "url": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+          "edited": "Nov 19, 2026 (last updated)"
+        },
+        {
+          "label": "Topstep: Daily Loss Limit in the Trading Combine and Express Funded Account",
+          "url": "https://help.topstep.com/en/articles/10490293-daily-loss-limit-in-the-trading-combine-and-express-funded-account",
+          "edited": "Nov 23, 2026 (last updated)"
+        }
+      ],
+      "date_checked": "2026-12-01",
+      "impact": {
+        "size": "1 contract",
+        "summary": "If the optional add-on is selected at purchase, the daily limits in points at 1 contract are below. These dollar amounts were already stated on Topstep's Daily Loss Limit article as of the Oct 26, 2026 archive, and were newly listed on the parameters page as of the Nov 19, 2026 update.",
+        "rows": [
+          {
+            "label": "50K: $1,000",
+            "dollars": "$1,000",
+            "mes": "$1,000 ÷ $5 = 200 points",
+            "mnq": "$1,000 ÷ $2 = 500 points",
+            "es": "$1,000 ÷ $50 = 20 points"
+          },
+          {
+            "label": "100K: $2,000",
+            "dollars": "$2,000",
+            "mes": "$2,000 ÷ $5 = 400 points",
+            "mnq": "$2,000 ÷ $2 = 1,000 points",
+            "es": "$2,000 ÷ $50 = 40 points"
+          },
+          {
+            "label": "150K: $3,000",
+            "dollars": "$3,000",
+            "mes": "$3,000 ÷ $5 = 600 points",
+            "mnq": "$3,000 ÷ $2 = 1,500 points",
+            "es": "$3,000 ÷ $50 = 60 points"
+          }
+        ],
+        "extra": "Per Topstep: hit it and \"open positions are flattened, pending orders are canceled, and no new trades are allowed until 5 PM CT. It is not a rule violation.\"",
+        "best_day_room": "Not applicable. This change does not touch a consistency percentage or a profit target."
+      },
+      "related": {
+        "preset": null,
+        "legacy_preset": null
+      },
+      "disagreements": [],
+      "notes": [
+        "Do not read this row as Topstep introducing a $1,000 / $2,000 / $3,000 rule. The amounts were already on another official Topstep page."
+      ]
+    }
+  ]
+}
