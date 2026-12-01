@@ -41,7 +41,7 @@ with sync_playwright() as p:
     # dropdown interaction
     pg.goto(B+"/prop-consistency/"); pg.select_option('#preset','lucid-flex'); pg.wait_for_timeout(100)
     res["cases"].append({"name":"Dropdown: Lucid Flex fills 40% + inclusive + source line","got":{"r":pg.input_value('#r'),"e":pg.input_value('#e'),"psrc":pg.inner_text('#psrc')},
-      "pass": pg.input_value('#r')=='40' and pg.input_value('#e')=='Passes' and 'Rules verified Nov 13, 2026 from support.lucidtrading.com' in pg.inner_text('#psrc')})
+      "pass": pg.input_value('#r')=='40' and pg.input_value('#e')=='Passes' and 'Rules verified Nov 24, 2026 from support.lucidtrading.com' in pg.inner_text('#psrc')})
     pg.select_option('#preset',''); res["cases"].append({"name":"Dropdown: back to Custom resets hint","got":pg.inner_text('#psrc')[:60],"pass":pg.inner_text('#psrc').startswith('Pick your firm')})
     case("Apex Intraday PA 50K, before lock","/prop-drawdown/?p=apex-ipa-50k&h=51200&c=50800",{"Liquidation level":"$49,200","Room left":"$1,600","Status":"Active"})
     case("Apex Intraday PA 50K, locked","/prop-drawdown/?p=apex-ipa-50k&h=52500&c=51000",{"Liquidation level":"$50,100","Room left":"$900"})
