@@ -61,6 +61,51 @@ with sync_playwright() as p:
     pg.wait_for_function("document.querySelector('#size')&&document.querySelector('#size').innerText.replace(/,/g,'')==='100'")
     size=pg.inner_text("#size"); grade=pg.inner_text("#grade")
     res["cases"].append({"name":"Position size still computes after Sign in chip loads","got":{"collision":collision,"size":size,"grade":grade},"pass":collision and collision["tag"]=="INPUT" and size.replace(",","")=="100" and grade=="S"})
+    # Multiplier 0 must error, not be treated as 1
+    pg.goto(B+"/position-size/")
+    pg.wait_for_selector("#size")
+    pg.wait_for_timeout(500)
+    pg.fill("#mult","0")
+    pg.wait_for_timeout(600)
+    got={"dir":pg.inner_text("#dir"),"size":pg.inner_text("#size"),"grade":pg.inner_text("#grade")}
+    res["cases"].append({"name":"Position size rejects multiplier 0","got":got,"pass":got["size"]=="-" and "multiplier" in got["dir"].lower() and got["grade"]=="-"})
+    pg.fill("#mult","-5")
+    pg.wait_for_timeout(400)
+    got={"dir":pg.inner_text("#dir"),"size":pg.inner_text("#size")}
+    res["cases"].append({"name":"Position size rejects negative multiplier","got":got,"pass":got["size"]=="-" and "multiplier" in got["dir"].lower()})
+    pg.fill("#mult","")
+    pg.wait_for_timeout(400)
+    got={"dir":pg.inner_text("#dir"),"size":pg.inner_text("#size").replace(",",""),"grade":pg.inner_text("#grade")}
+    res["cases"].append({"name":"Position size blank multiplier defaults to 1","got":got,"pass":got["size"]=="50" and got["grade"]=="S" and "Long" in got["dir"]})
+    # Mid-animation invalid must end on '-'
+    pg.fill("#mult","1")
+    pg.fill("#acct","10000")
+    pg.wait_for_timeout(600)
+    pg.fill("#acct","20000")
+    pg.wait_for_timeout(80)
+    pg.fill("#stop","50")
+    pg.wait_for_timeout(700)
+    got={"dir":pg.inner_text("#dir"),"size":pg.inner_text("#size"),"grade":pg.inner_text("#grade")}
+    res["cases"].append({"name":"Position size mid-animation invalid shows dash","got":got,"pass":got["size"]=="-" and got["grade"]=="-" and "Enter your entry and stop" in got["dir"]})
+    # Wrong-side target warning + inferred short
+    pg.goto(B+"/position-size/")
+    pg.wait_for_selector("#entry")
+    pg.fill("#entry","50"); pg.fill("#stop","52"); pg.fill("#target","56")
+    pg.wait_for_timeout(400)
+    got={"dir":pg.inner_text("#dir"),"warn":pg.inner_text("#sidewarn"),"gain":None}
+    got["gain"]=pg.evaluate("()=>[...document.querySelectorAll('#res .stat')].map(x=>({k:x.querySelector('span').innerText,v:x.querySelector('b').innerText})).find(x=>x.k==='Potential gain')?.v")
+    res["cases"].append({"name":"Position size warns when target is on the stop side","got":got,"pass":"Short" in got["dir"] and "stop is above entry" in got["dir"] and "same side" in (got["warn"] or "").lower() and got["gain"]=="-"})
+    pg.goto(B+"/risk-reward/")
+    pg.wait_for_selector("#e")
+    pg.fill("#e","50"); pg.fill("#s","48"); pg.fill("#t","46")
+    pg.wait_for_timeout(300)
+    warn=pg.inner_text("#toolwarn")
+    res["cases"].append({"name":"Risk/reward warns when target and stop share a side","got":{"warn":warn},"pass":"same side" in warn.lower()})
+    pg.fill("#t","56")
+    pg.wait_for_timeout(200)
+    warn=pg.inner_text("#toolwarn")
+    s={x.query_selector('span').inner_text():x.query_selector('b').inner_text() for x in pg.query_selector_all('#gres .stat')}
+    res["cases"].append({"name":"Risk/reward valid 3:1 has no warning","got":{"warn":warn,"rr":s.get("Reward to risk")},"pass":warn=="" and s.get("Reward to risk")=="3 : 1"})
     res["calc_pageerrors"]=perr
     br.close()
 json.dump(res,open('tests/results.json','w'),indent=1)
