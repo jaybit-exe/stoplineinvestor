@@ -84,14 +84,14 @@ function about(){
 function posForm(){
   return '<section class="card"><h2>How much of your account are you risking?</h2><div class="meter" aria-hidden="true"><div class="mask" id="mask"></div></div><div class="zone"><b id="zone">Safe</b><b id="riskv">1%</b></div><input type="range" id="risk" min="0.25" max="10" step="0.25" value="1" aria-label="Risk per trade, percent of account"><p class="lives" id="lives"></p></section>'
   +'<section class="card"><div class="grid">'+[['acct','Account size ($)',10000],['mult','Multiplier',1],['entry','Entry price',50],['stop','Stop-loss price',48]].map(field).join('')+'<div style="grid-column:1/-1">'+field(['target','Target price (optional)',56])+'</div></div><p class="hint">Multiplier: 1 for shares, 100 for stock options, or the point value for futures (ES is 50).</p></section>'
-  +'<section class="card"><div class="big"><div class="grade" id="grade" aria-label="Plan grade">-</div><div><div class="u" id="dir"></div><div class="n" id="size">-</div><div class="u" id="unit">units</div></div></div><div class="stats" id="res"></div><ul class="checks" id="checks"></ul><button class="lock" id="lock" disabled>Lock in this plan</button><div id="toast" role="status"></div></section>';
+  +'<section class="card"><div class="big"><div class="grade" id="grade" aria-label="Plan grade">-</div><div><div class="u" id="dir"></div><div class="n" id="size">-</div><div class="u" id="unit">units</div></div></div><div class="stats" id="res"></div><p class="hint warn" id="sidewarn" role="status"></p><ul class="checks" id="checks"></ul><button class="lock" id="lock" disabled>Lock in this plan</button><div id="toast" role="status"></div></section>';
 }
 function tool(t){
-  const body=t.f?'<section class="card"><div class="grid">'+t.f.map(field).join('')+'</div></section><section class="card"><h2>Results</h2><div class="stats" id="gres"></div></section>':(t.h?t.h():posForm());
+  const body=t.f?'<section class="card"><div class="grid">'+t.f.map(field).join('')+'</div></section><section class="card"><h2>Results</h2><p class="hint warn" id="toolwarn" role="status"></p><div class="stats" id="gres"></div></section>':(t.h?t.h():posForm());
   return '<div class="layout"><main><h1>'+t.n+'</h1><p class="lead">'+t.d+'</p>'+body+'<section class="card how"><h2>How it works</h2>'+t.x+'</section></main><aside>'+ad('tall')+'<section class="card more"><h2>More tools</h2>'+T.filter(x=>x.id!==t.id).map(x=>'<a href="/'+x.id+'/">'+x.n+'</a>').join('')+'</section></aside></div>';
 }
 function bindGen(t){
-  const run=()=>{const v={};t.f.forEach(([id,,,o])=>v[id]=o?$(id).value:+$(id).value);$('gres').innerHTML=t.c(v).map(stat).join('')};
+  const run=()=>{const v={};t.f.forEach(([id,,,o])=>v[id]=o?$(id).value:+$(id).value);const rows=t.c(v),w=$('toolwarn');if(w){w.textContent='';if(t.id==='risk-reward'&&v.e!==v.s&&v.t!==v.e&&(v.s>v.e)===(v.t>v.e))w.textContent='Target and stop are on the same side of entry, so this is not a valid plan.'}$('gres').innerHTML=rows.map(stat).join('')};
   const ps=$('preset'),PL=PRESETS[t.id]||[];
   const find=k=>{for(const g of PL)for(const it of g[1])if(it[0]===k)return it;return null};
   const applyP=(k,fill)=>{const it=find(k),h=$('psrc');if(!h)return;
@@ -110,21 +110,22 @@ function bindGen(t){
 let cur=null;
 function bindPos(){
   const calc=()=>{
-    const a=+$('acct').value,r=+$('risk').value,e=+$('entry').value,s=+$('stop').value,t=+$('target').value,m=+$('mult').value||1;
+    const a=+$('acct').value,r=+$('risk').value,e=+$('entry').value,s=+$('stop').value,t=+$('target').value,rawM=$('mult').value.trim(),m=rawM===''?1:+rawM,mOk=Number.isFinite(m)&&m>0;
     const z=ZONES.find(z=>r<=z[0]);
     $('riskv').textContent=f(r)+'%';$('zone').textContent=z[1];$('zone').style.color='var('+z[2]+')';
     $('mask').style.width=(100-Math.min(r/6,1)*100)+'%';
     {const k=Math.floor(Math.log(.75)/Math.log(1-r/100)+1e-9);$('lives').textContent='At this risk you could lose '+k+' trade'+(k===1?'':'s')+' in a row and stay under a 25% drawdown.'}
     cur=null;const g=$('grade'),ck=(l)=>$('checks').innerHTML=l.map(([ok,x])=>'<li class="'+(ok?'ok':'')+'"><span class="m">'+(ok?'✓':'')+'</span>'+x+'</li>').join('');
     const names=['Stop-loss defined and 1+ unit fits your risk','Risk is 2% or less','Reward is at least 2x your risk'];
-    if(!(a>0&&e>0&&s>0&&e!==s&&m>0)){
-      $('size').textContent='-';$('dir').textContent='Enter your entry and stop';$('res').innerHTML='';g.textContent='-';g.style.background='';g.style.color='';
+    const sw=$('sidewarn');if(sw)sw.textContent='';
+    if(!(a>0&&e>0&&s>0&&e!==s&&mOk)){
+      $('size').textContent='-';$('dir').textContent=mOk?'Enter your entry and stop':'Enter a multiplier above 0';$('res').innerHTML='';g.textContent='-';g.style.background='';g.style.color='';
       ck(names.map(n=>[false,n]));$('lock').disabled=true;return;
     }
     const long=s<e,per=Math.abs(e-s)*m,size=Math.floor(a*r/100/per),tOk=t>0&&(long?t>e:t<e),rr=tOk?Math.abs(t-e)/Math.abs(e-s):null;
     const c=[size>=1,r<=2,rr!==null&&rr>=2],p=c.filter(Boolean).length;
     const gr=!c[0]?'D':p===3?(r<=1?'S':'A'):p===2?'B':p===1?'C':'D';
-    $('dir').textContent=(long?'Long':'Short')+' position size';$('size').textContent=f(size,0);$('unit').textContent=m===1?'shares':'contracts';
+    $('dir').textContent=long?'Long position size (stop is below entry)':'Short position size (stop is above entry)';$('size').textContent=f(size,0);$('unit').textContent=m===1?'shares':'contracts';if(sw){const tIn=$('target').value.trim()!==''&&t>0;sw.textContent=(tIn&&!tOk)?'The target is on the same side of entry as the stop, so it isn\'t used.':''}
     $('res').innerHTML=[['Max loss',usd(size*per)],['Potential gain',tOk?usd(size*Math.abs(t-e)*m):'-'],['Reward to risk',rr!==null?f(rr)+' : 1':'-'],['Position value',usd(size*e*m)]].map(stat).join('');
     g.textContent=gr;g.style.background=GRADE[gr][0];g.style.color=GRADE[gr][1];
     ck(c.map((ok,i)=>[ok,names[i]]));cur={g:gr,r,rr};$('lock').disabled=size<1;
@@ -226,8 +227,8 @@ t.querySelectorAll('thead button').forEach(b=>b.addEventListener('click',()=>{co
 const g=document.getElementById('grade');
 if(g)new MutationObserver(()=>{g.classList.remove('stamp');void g.offsetWidth;g.classList.add('stamp')}).observe(g,{childList:true});
 const sz=document.getElementById('size');
-if(sz&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let busy=false,prev=parseFloat(sz.textContent.replace(/,/g,''))||0;
- new MutationObserver(()=>{if(busy)return;const str=sz.textContent,to=parseFloat(str.replace(/,/g,''));if(!isFinite(to)){prev=0;return}const from=prev;prev=to;if(from===to)return;busy=true;const t0=performance.now();(function tick(t){const k=Math.min(1,(t-t0)/350);sz.textContent=Math.round(from+(to-from)*k).toLocaleString();if(k<1)requestAnimationFrame(tick);else{sz.textContent=str;busy=false}})(t0)}).observe(sz,{childList:true});}
+if(sz&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let gen=0,shown=parseFloat((sz.textContent||'').replace(/,/g,''))||0,painting=false;const paint=s=>{painting=true;sz.textContent=s;queueMicrotask(()=>{painting=false})};
+ new MutationObserver(()=>{if(painting)return;const str=sz.textContent,my=++gen,to=parseFloat((str||'').replace(/,/g,''));if(!isFinite(to)){shown=0;if(str!=='-')paint('-');return}const from=shown;if(from===to)return;const t0=performance.now();(function tick(t){if(my!==gen)return;const k=Math.min(1,(t-t0)/350);shown=Math.round(from+(to-from)*k);paint(k<1?shown.toLocaleString():str);if(k<1)requestAnimationFrame(tick);else shown=to})(t0)}).observe(sz,{childList:true});}
 if(document.documentElement.classList.contains('js')){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
  document.querySelectorAll('.card').forEach(c=>io.observe(c));

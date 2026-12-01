@@ -36,6 +36,7 @@ input:focus{outline:none;border-color:var(--acc)}
 <div class="dir" id="dir">Long position size</div>
 <div class="big"><b id="size">-</b><span id="unit">shares</span></div>
 <div class="st"><div>Max loss<b id="loss">-</b></div><div>Position value<b id="val">-</b></div><div>Reward to risk<b id="rr">-</b></div><div>Potential gain<b id="gain">-</b></div></div>
+<p class="warn" id="sidewarn" role="status"></p>
 </div>
 <div class="ft"><span>Educational only, not financial advice.</span><a href="https://stoplineinvestor.org/position-size/?utm_source=embed" target="_blank" rel="noopener">Powered by Stopline</a></div>
 </div>
@@ -46,12 +47,14 @@ var q=new URLSearchParams(location.search);if(q.get('theme')==='dark')document.d
 var $=function(i){return document.getElementById(i)};
 var usd=function(n){return n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2})};
 function calc(){
-var a=+$('a').value,r=+$('r').value,e=+$('e').value,s=+$('s').value,m=+$('m').value||1,t=+$('t').value;
-$('unit').textContent=m===1?'shares':'contracts';
-if(!(a>0&&r>0&&e>0&&s>0&&e!==s&&m>0)){$('dir').textContent='Enter your entry and stop';$('size').textContent='-';['loss','val','rr','gain'].forEach(function(i){$(i).textContent='-'});return}
+var a=+$('a').value,r=+$('r').value,e=+$('e').value,s=+$('s').value,rawM=$('m').value.trim(),m=rawM===''?1:+rawM,mOk=isFinite(m)&&m>0,t=+$('t').value;
+$('unit').textContent=(mOk&&m===1)?'shares':'contracts';
+var sw=$('sidewarn');if(sw)sw.textContent='';
+if(!(a>0&&r>0&&e>0&&s>0&&e!==s&&mOk)){$('dir').textContent=mOk?'Enter your entry and stop':'Enter a multiplier above 0';$('size').textContent='-';$('size').className='';['loss','val','rr','gain'].forEach(function(i){$(i).textContent='-'});return}
 var long=s<e,per=Math.abs(e-s)*m,size=Math.floor(a*r/100/per+1e-9),tOk=t>0&&(long?t>e:t<e);
-$('dir').textContent=(long?'Long':'Short')+' position size';
+$('dir').textContent=long?'Long position size (stop is below entry)':'Short position size (stop is above entry)';
 $('size').textContent=size.toLocaleString('en-US');$('size').className=size<1?'warn':'';if(size<1)$('dir').textContent='Risk is smaller than one '+(m===1?'share':'contract');
+if(sw){var tIn=$('t').value.trim()!==''&&t>0;sw.textContent=(tIn&&!tOk)?'The target is on the same side of entry as the stop, so it isn\'t used.':''}
 $('loss').textContent=usd(size*per);$('val').textContent=usd(size*e*m);
 $('rr').textContent=tOk?(Math.abs(t-e)/Math.abs(e-s)).toFixed(2)+' : 1':'-';
 $('gain').textContent=tOk?usd(size*Math.abs(t-e)*m):'-';
