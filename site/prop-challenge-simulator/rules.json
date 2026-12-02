@@ -1,0 +1,232 @@
+{
+  "_readme": "Evaluation rules for the prop challenge simulator. Edit amounts, dates, and source URLs here. Dollars, not cents. checked is YYYY-MM-DD. The page shows a stale banner when a checked date is more than staleAfterDays before the visitor's date. Do not add partner links, referral codes, or discount prices. Firms whose published rules still conflict are left out until those rules are reconciled.",
+  "staleAfterDays": 14,
+  "modeling": [
+    "Each trade is a full win or a full loss. The win is risk times reward-to-risk, then an optional cost is subtracted. There is no partial fill and no slippage.",
+    "Risk is a fixed dollar amount on every trade. Percent mode converts once from the starting balance and then stays fixed. It does not resize as the account moves.",
+    "Trades are independent unless Streakier results is on. That control shifts the next trade's win probability by 15 percentage points toward the previous outcome.",
+    "The simulator does not see the path inside a trade. A firm that liquidates on an open loss can fail an account this model still shows as alive. Intraday-trailing plans are not included.",
+    "An end-of-day floor is recalculated from the closing balance and enforced on later trades. A new high during the day does not raise the floor until the close, and the close is the balance after that day's trades, not the highest trade.",
+    "Touching the floor (balance at or below it) fails the account. A daily loss limit either pauses the rest of that day or, where the firm says so, fails the account. One trade can lose more than the daily limit, because the model does not flatten mid-trade.",
+    "A trading day is a day with at least one trade. Minimum days and the day cap count trading days. A calendar-day limit is converted to weekdays at 5/7 and labeled as that assumption.",
+    "Payout rules, funded-account rules, scaling, and news bans are not modeled. The fee you type is not a price quote."
+  ],
+  "firms": [
+    {
+      "id": "topstep",
+      "name": "Topstep",
+      "guide": "/learn/topstep-rules-explained/",
+      "target": {
+        "source": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+        "sourceLabel": "Trading Combine parameters",
+        "checked": "2026-12-02"
+      },
+      "presets": { "consistency": "topstep-combine" },
+      "drawdown": {
+        "mode": "eod",
+        "breach": "realtime",
+        "lock": "start",
+        "source": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+        "sourceLabel": "Trading Combine parameters",
+        "checked": "2026-12-02",
+        "note": "The Maximum Loss Limit trails the end-of-day balance, never down, and locks once it reaches the starting balance. Touching it at any point fails the Combine. Topstep also counts open losses; this simulator only sees a trade after it closes."
+      },
+      "dailyLoss": {
+        "effect": "pause",
+        "optional": true,
+        "source": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+        "sourceLabel": "Trading Combine parameters",
+        "checked": "2026-12-02",
+        "note": "Optional, chosen at checkout, and fixed after that. Hitting it flattens and blocks new trades until the next session. It is not a rule violation, and the account can still pass."
+      },
+      "consistency": {
+        "percent": 55,
+        "inclusive": true,
+        "effect": "raise-target",
+        "source": "https://help.topstep.com/en/articles/8284208-consistency-at-topstep",
+        "sourceLabel": "Consistency at Topstep",
+        "checked": "2026-12-02",
+        "note": "A best day at or below 55% of total profit meets the rule. A larger best day does not fail the account. It raises the profit needed to best day ÷ 0.55. This simulator uses the exact cent, so an $1,800 best day requires $3,272.73. Topstep's written example rounds that to $3,273."
+      },
+      "minTradingDays": {
+        "days": 2,
+        "source": "https://help.topstep.com/en/articles/8284197-trading-combine-parameters",
+        "sourceLabel": "Trading Combine parameters",
+        "checked": "2026-12-02",
+        "note": "At least two trading days. A single day cannot pass, even if the profit target is reached."
+      },
+      "timeLimit": null,
+      "flags": [
+        "The consistency article says the best day must stay at or below 55%, and that going over raises the target. The Trading Combine parameters page says the best day must stay below 55% and lists a best-day recommendation of less than $1,650 on the 50K. This simulator follows the consistency article: exactly 55% still passes. The parameters page was also read on Dec 2, 2026."
+      ],
+      "sizes": [
+        { "id": "combine-50k", "size": "50k", "name": "Trading Combine 50K", "label": "50K", "start": 50000, "target": 3000, "drawdown": 2000, "dailyLoss": 1000, "presets": { "drawdown": "topstep-combine-50k", "target": "topstep-combine-50k" } },
+        { "id": "combine-100k", "size": "100k", "name": "Trading Combine 100K", "label": "100K", "start": 100000, "target": 6000, "drawdown": 3000, "dailyLoss": 2000, "presets": { "drawdown": "topstep-combine-100k", "target": "topstep-combine-100k" } },
+        { "id": "combine-150k", "size": "150k", "name": "Trading Combine 150K", "label": "150K", "start": 150000, "target": 9000, "drawdown": 4500, "dailyLoss": 3000, "presets": { "drawdown": "topstep-combine-150k", "target": "topstep-combine-150k" } }
+      ]
+    },
+    {
+      "id": "apex",
+      "name": "Apex Trader Funding",
+      "guide": "/learn/apex-trader-funding-rules-explained/",
+      "target": {
+        "source": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+        "sourceLabel": "EOD evaluations",
+        "checked": "2026-12-02"
+      },
+      "drawdown": {
+        "mode": "eod",
+        "breach": "realtime",
+        "lock": "never",
+        "source": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-drawdown-explained/",
+        "sourceLabel": "EOD drawdown explained",
+        "checked": "2026-12-02",
+        "note": "The threshold is recalculated from the closing balance and enforced the next session. Touching it fails the evaluation. Tradovate evaluation accounts keep trailing. Rithmic and WealthCharts stop the trail at the profit-target balance, which is the same point this model counts as a pass, so that lock does not change the result."
+      },
+      "dailyLoss": {
+        "effect": "pause",
+        "optional": false,
+        "source": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+        "sourceLabel": "EOD evaluations",
+        "checked": "2026-12-02",
+        "note": "On the EOD evaluation the daily loss limit is a fixed dollar amount. Hitting it pauses the rest of the session and does not fail the account. It does not scale during the evaluation. The scaling table on the daily-loss page is for Performance Accounts, which are not modeled."
+      },
+      "consistency": null,
+      "minTradingDays": {
+        "days": 0,
+        "source": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+        "sourceLabel": "EOD evaluations",
+        "checked": "2026-12-02",
+        "note": "No minimum. The evaluation can pass on the trade that reaches the profit target."
+      },
+      "timeLimit": {
+        "calendarDays": 30,
+        "source": "https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/",
+        "sourceLabel": "EOD evaluations",
+        "checked": "2026-12-02",
+        "note": "30 calendar days from purchase. The day field starts at 21 trading days, from 30 × 5/7 rounded. That skips weekends and ignores holidays. Change the field if your window is different."
+      },
+      "flags": [
+        "Intraday (trailing-during-the-day) Apex plans are not in this simulator. The numbers here are the EOD evaluation only. There is no consistency rule on the evaluation. The 50% rule is a Performance Account payout rule and is not applied."
+      ],
+      "sizes": [
+        { "id": "eod-25k", "size": "25k", "name": "EOD evaluation 25K", "label": "25K", "start": 25000, "target": 1500, "drawdown": 1000, "dailyLoss": 500, "presets": { "drawdown": "apex-eval-25k", "target": "apex-eval-25k" } },
+        { "id": "eod-50k", "size": "50k", "name": "EOD evaluation 50K", "label": "50K", "start": 50000, "target": 3000, "drawdown": 2000, "dailyLoss": 1000, "presets": { "drawdown": "apex-eval-50k", "target": "apex-eval-50k" } },
+        { "id": "eod-100k", "size": "100k", "name": "EOD evaluation 100K", "label": "100K", "start": 100000, "target": 6000, "drawdown": 3000, "dailyLoss": 1500, "presets": { "drawdown": "apex-eval-100k", "target": "apex-eval-100k" } },
+        { "id": "eod-150k", "size": "150k", "name": "EOD evaluation 150K", "label": "150K", "start": 150000, "target": 9000, "drawdown": 4000, "dailyLoss": 2000, "presets": { "drawdown": "apex-eval-150k", "target": "apex-eval-150k" } }
+      ]
+    },
+    {
+      "id": "tradeify",
+      "name": "Tradeify",
+      "guide": "/learn/tradeify-rules-explained/",
+      "target": {
+        "source": "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+        "sourceLabel": "Select evaluation accounts",
+        "checked": "2026-12-02"
+      },
+      "variants": [
+        {
+          "id": "select-{size}-40",
+          "name": "Select {label}, 40% consistency",
+          "minTradingDays": 3,
+          "consistency": { "percent": 40 },
+          "presets": { "consistency": "tradeify-select" }
+        },
+        {
+          "id": "select-{size}-30",
+          "name": "Select {label}, 30% consistency",
+          "minTradingDays": 4,
+          "consistency": { "percent": 30 },
+          "presets": { "consistency": "tradeify-select-30" }
+        }
+      ],
+      "drawdown": {
+        "mode": "eod",
+        "breach": "realtime",
+        "lock": "never",
+        "source": "https://help.tradeify.co/en/articles/10495897-rules-trailing-max-drawdowns",
+        "sourceLabel": "Trailing max drawdowns",
+        "checked": "2026-12-02",
+        "note": "End-of-day trailing, enforced in real time on net liquidation value. Touching the floor fails the account even if the day finishes green. Evaluation accounts do not lock. The lock at $100 above the starting balance applies to Sim Funded accounts, which are not modeled."
+      },
+      "dailyLoss": null,
+      "consistency": {
+        "inclusive": true,
+        "effect": "block",
+        "source": "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+        "sourceLabel": "Select evaluation accounts",
+        "checked": "2026-12-02",
+        "note": "You choose 40% or 30% when you buy. A day that is exactly at the line meets the rule. Going over does not fail the account. You keep trading until total profit is large enough that the best day is at or below the line, and you have the minimum trading days. The 50% add-on (minimum 2 days) is not included."
+      },
+      "minTradingDays": {
+        "source": "https://help.tradeify.co/en/articles/12853921-select-evaluation-accounts",
+        "sourceLabel": "Select evaluation accounts",
+        "checked": "2026-12-02",
+        "note": "3 trading days at 40%, or 4 trading days at 30%. Reaching the profit target earlier does not pass."
+      },
+      "timeLimit": null,
+      "flags": [
+        "A sentence in the Select article, in the section about funded payout choices, says the drawdown locks at $100 above the starting balance. The trailing-drawdown article answers this directly: drawdown does not lock on evaluation accounts. This simulator follows that answer for the Select evaluation. Accounts bought before Tradeify's dashboard change can still have a $2,500 profit target on the 50K. This file uses the current $3,000 target."
+      ],
+      "sizes": [
+        { "size": "25k", "label": "25K", "start": 25000, "target": 1500, "drawdown": 1000, "presets": { "drawdown": "tradeify-select-eval-25k", "target": "tradeify-select-25k" } },
+        { "size": "50k", "label": "50K", "start": 50000, "target": 3000, "drawdown": 2000, "presets": { "drawdown": "tradeify-select-eval-50k", "target": "tradeify-select-50k" } },
+        { "size": "100k", "label": "100K", "start": 100000, "target": 6000, "drawdown": 3000, "presets": { "drawdown": "tradeify-select-eval-100k", "target": "tradeify-select-100k" } },
+        { "size": "150k", "label": "150K", "start": 150000, "target": 9000, "drawdown": 4500, "presets": { "drawdown": "tradeify-select-eval-150k", "target": "tradeify-select-150k" } }
+      ]
+    },
+    {
+      "id": "tpt",
+      "name": "Take Profit Trader",
+      "guide": "/learn/take-profit-trader-rules-explained/",
+      "target": {
+        "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037",
+        "sourceLabel": "EOD plan overview",
+        "checked": "2026-12-02"
+      },
+      "drawdown": {
+        "mode": "eod",
+        "breach": "realtime",
+        "lock": "start",
+        "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+        "sourceLabel": "Rule 3: drawdown and daily loss",
+        "checked": "2026-12-02",
+        "note": "EOD plan only. The minimum balance trails the end-of-day balance and stops when it reaches the starting balance. Touching that minimum at any time fails the account. Intraday and Classic plans are not modeled. Legacy accounts bought before Nov 23, 2026 keep their old drawdown and are not these plans."
+      },
+      "dailyLoss": {
+        "effect": "hard-below-start",
+        "optional": false,
+        "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170265979165-Rule-3-Stay-Within-Your-Drawdown-and-Daily-Loss-Limit",
+        "sourceLabel": "Rule 3: drawdown and daily loss",
+        "checked": "2026-12-02",
+        "note": "If the day's loss reaches the limit and the balance is below the starting balance, the account fails. If the balance is still at or above the starting balance, trading pauses for the session and the account stays active."
+      },
+      "consistency": {
+        "percent": 50,
+        "inclusive": false,
+        "effect": "block",
+        "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+        "sourceLabel": "Rule 5: be consistent",
+        "checked": "2026-12-02",
+        "note": "The best day must be below 50% of total net profit. Exactly 50% does not qualify. The updated goal is more than twice the best day. A $2,000 best day needs more than $4,000. Missing it does not fail the test. You keep trading. PRO accounts are not modeled."
+      },
+      "minTradingDays": {
+        "days": 3,
+        "source": "https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/15170316538013-Rule-5-Be-Consistent",
+        "sourceLabel": "Rule 5: be consistent",
+        "checked": "2026-12-02",
+        "note": "At least 3 trading days. A trading day is a day with at least one trade. There is no published time limit on the test."
+      },
+      "timeLimit": null,
+      "flags": [
+        "One sentence on the consistency page says a percentage above 50% does not qualify, which can be read as exactly 50% passing. The formula on that page is strict (updated profit goal > 2 × the best day) and the worked example uses $4,001 after a $2,000 day. This simulator follows the formula: more than twice the best day, to the cent."
+      ],
+      "sizes": [
+        { "id": "eod-25k", "size": "25k", "name": "EOD test 25K", "label": "25K", "start": 25000, "target": 1500, "drawdown": 1000, "dailyLoss": 500, "presets": { "drawdown": "tpt-test-25k", "target": "tpt-test-25k", "consistency": "tpt-test" } },
+        { "id": "eod-50k", "size": "50k", "name": "EOD test 50K", "label": "50K", "start": 50000, "target": 3000, "drawdown": 2000, "dailyLoss": 1000, "presets": { "drawdown": "tpt-test-50k", "target": "tpt-test-50k", "consistency": "tpt-test" } },
+        { "id": "eod-150k", "size": "150k", "name": "EOD test 150K", "label": "150K", "start": 150000, "target": 9000, "drawdown": 4500, "dailyLoss": 2500, "presets": { "drawdown": "tpt-test-150k", "target": "tpt-test-150k", "consistency": "tpt-test" } }
+      ]
+    }
+  ]
+}

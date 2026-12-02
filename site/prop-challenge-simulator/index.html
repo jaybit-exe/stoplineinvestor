@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prop Firm Challenge Simulator | Stopline</title>
+<meta name="description" content="Estimate how often a trading plan would pass a Topstep, Apex, Tradeify, or Take Profit Trader evaluation. Free, in your browser, no signup.">
+<link rel="canonical" href="https://stoplineinvestor.org/prop-challenge-simulator/">
+<meta property="og:title" content="Prop Firm Challenge Simulator">
+<meta property="og:description" content="Estimate how often a trading plan would pass a Topstep, Apex, Tradeify, or Take Profit Trader evaluation. Free, in your browser, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stoplineinvestor.org/prop-challenge-simulator/">
+<meta property="og:image" content="https://stoplineinvestor.org/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stopline: free risk calculators and prop firm rule tools">
+<meta property="og:site_name" content="Stopline">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Figtree:wght@500;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/prop-challenge-simulator/sim.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Prop Firm Challenge Simulator","description":"Educational Monte Carlo estimate of how often a made-up trader would pass a published prop firm evaluation.","url":"https://stoplineinvestor.org/prop-challenge-simulator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the pass rate mean?","acceptedAnswer":{"@type":"Answer","text":"It is the share of simulated runs in which a made-up trader with your inputs met that plan's published rules. It is an educational estimate, not a prediction and not a promise."}},{"@type":"Question","name":"Does risk percent change as the account grows?","acceptedAnswer":{"@type":"Answer","text":"No. Percent mode converts once from the starting balance into a fixed dollar risk. Every trade uses that same dollar amount."}},{"@type":"Question","name":"Are the firm rules current?","acceptedAnswer":{"@type":"Answer","text":"Each rule shows the official page and the date it was checked. If that date is more than 14 days ago, the page shows a stale-data banner. Confirm the firm's page before you buy."}}]}</script>
+</head>
+<body data-page="prop-sim"><a class="skip" href="#app">Skip to content</a>
+<header class="top"><div class="bar"><a class="logo" href="/">Stopline</a><nav id="nav"><details class="menu on"><summary>Tools</summary><div class="panel"><a href="/position-size/">Position size</a><a href="/risk-reward/">Risk/reward</a><a href="/options-pl/">Options P&amp;L</a><a href="/futures/">Futures P&amp;L</a><a href="/expectancy/">Expectancy and Kelly</a><a href="/drawdown/">Drawdown recovery</a><a href="/compounding/">Compounding growth</a><a href="/margin/">Margin and leverage</a><a href="/risk-of-ruin/">Risk of ruin simulator</a><a href="/prop-consistency/">Prop firm consistency rule</a><a href="/prop-drawdown/">Prop firm trailing drawdown</a><a href="/prop-target/">Prop firm profit target pace</a><a href="/prop-challenge-simulator/" class="on">Prop challenge simulator</a><a href="/journal/">Trade journal</a></div></details><a href="/learn/">Learn</a><a href="/news/">News</a><a href="/glossary/">Glossary</a><a href="/about/">About</a></nav><div class="chips"></div></div></header>
+<noscript><p class="wrap">The simulator needs JavaScript. Nothing you enter is uploaded.</p></noscript>
+<div class="wrap sim" id="app">
+<p class="kicker">Educational estimate</p>
+<h1>Prop firm challenge simulator</h1>
+<p class="lead">A made-up trader with your win rate, reward-to-risk, and risk per trade is replayed thousands of times against one firm's published evaluation rules. The result is how often that trader passed in the sample.</p>
+<p class="disclaimer" id="disclaimer">This simulator replays your inputs thousands of times against the published rules to show how often a made-up trader with those numbers would pass. It is an educational estimate, not a prediction, not a promise, and not financial advice. Real trading is streakier than a random model, and firms can change rules. Check the firm's current page before you buy.</p>
+<div class="stale" id="stale" role="status"></div>
+
+<section class="card">
+<h2>Account and plan</h2>
+<div class="seg" id="firms" role="group" aria-label="Firm"></div>
+<div style="margin-top:12px"><label for="plan">Plan</label><select id="plan"></select></div>
+<div class="rules" id="rules" style="margin-top:14px"></div>
+</section>
+
+<section class="card">
+<h2>The made-up trader</h2>
+<div class="sim-grid">
+<div><label for="wr">Win rate (%)</label><input type="number" id="wr" inputmode="decimal" value="50" min="0" max="100" step="any"></div>
+<div><label for="rr">Average reward-to-risk (R)</label><input type="number" id="rr" inputmode="decimal" value="1.5" min="0" step="any"></div>
+<div class="full"><label for="risk" id="risk-label">Risk per trade ($)</label><input type="number" id="risk" inputmode="decimal" value="200" min="0" step="any">
+<div class="unit" role="group" aria-label="Risk unit"><button type="button" id="unit-usd" aria-pressed="true">Dollars</button><button type="button" id="unit-pct" aria-pressed="false">Percent of starting balance</button></div>
+<p class="hint" id="risk-help"></p></div>
+<div><label for="tpd">Trades per day</label><input type="number" id="tpd" inputmode="numeric" value="3" min="1" max="20" step="1"></div>
+<div><label for="days">Trading days available</label><input type="number" id="days" inputmode="numeric" value="" min="1" max="252" step="1" placeholder="120"><p class="hint" id="days-help"></p></div>
+<div class="full" id="dll-wrap"><label class="check"><input type="checkbox" id="dll"> Include the optional daily loss limit. Hitting it pauses the rest of the day. It does not fail the account.</label></div>
+<div class="full"><label class="check"><input type="checkbox" id="streak"> Streakier results. After a win, the next trade is 15 percentage points more likely to win. After a loss, 15 points less. Off, each trade is independent.</label></div>
+<div><label for="fee">Evaluation fee you paid ($)</label><input type="number" id="fee" inputmode="decimal" value="" min="0" step="any" placeholder="Optional"></div>
+<div><label for="cost">Cost per trade ($)</label><input type="number" id="cost" inputmode="decimal" value="" min="0" step="any" placeholder="Optional"></div>
+<div><label for="runs">Runs</label><select id="runs"><option value="5000">5,000</option><option value="10000" selected>10,000</option><option value="20000">20,000</option></select></div>
+<div><label for="seed">Seed</label><input type="number" id="seed" inputmode="numeric" value="20261202" min="0" step="1"></div>
+<div class="full"><label class="check"><input type="checkbox" id="do-sweep" checked> Risk sweep. Replays the same random draws at several risk sizes.</label></div>
+</div>
+<p class="hint warn" id="form-err" role="status"></p>
+<button class="go" id="go" type="button">Run simulation</button>
+<div class="progress" id="prog" hidden><i id="bar"></i></div>
+<p class="hint" id="prog-label"></p>
+<div class="row-actions"><button type="button" id="copy">Copy link</button><button type="button" id="reseed">New seed</button></div>
+</section>
+
+<section class="card" id="out" hidden>
+<h2>Sample results</h2>
+<div class="stats" id="headline"></div>
+<p class="hint" id="spread"></p>
+<h2>Why runs ended</h2>
+<div class="bars" id="causes"></div>
+<h2>Losing streaks</h2>
+<div id="streaks"></div>
+<div id="sweep-wrap">
+<h2>Risk per trade</h2>
+<div class="rules" id="sweep-body"></div>
+</div>
+<p class="hint" id="cost-box" hidden></p>
+<p class="hint">This model does not know which days are news days. A high-impact release can gap through a stop that the sim treats as a normal loss. <a href="/news/calendar/">See the economic calendar</a>.</p>
+</section>
+
+<section class="card prose">
+<h2>What is left out</h2>
+<p>Trades are a full win or a full loss at the risk you enter. There is no slippage, no partial fill, and no path inside a trade, so a firm that liquidates an open loss can fail an account this model still shows as alive. Intraday-trailing plans are not included. The floor updates from the closing balance and is then enforced on later trades.</p>
+<p>A trading day is a day with at least one trade. Minimum days count trading days. Apex's 30-day window is calendar days, converted here to weekdays and labeled as that assumption. Payout rules and the funded account are not modeled. Firm pass rates quoted elsewhere are not used.</p>
+<p>The same inputs and the same seed produce the same sample. Change the seed to draw a new one. Read the longer explanation in <a href="/learn/prop-firm-pass-probability-explained/">how prop firm pass probability works</a>.</p>
+<h2>Questions</h2>
+<p><b>What does the pass rate mean?</b> The share of runs in which the made-up trader met the published rules. It is not a promise of a passing result.</p>
+<p><b>Does the percent option resize with the account?</b> No. It converts once from the starting balance into dollars, then every trade risks that same amount.</p>
+<p><b>Are the rules current?</b> Each rule links to the firm's page and shows the date it was checked. A checked date more than 14 days old raises a banner on this page.</p>
+</section>
+
+<aside><section class="card more"><h2>Related</h2><div id="related"></div></section></aside>
+</div>
+<footer>Educational tools, not financial advice. Trading involves risk of loss. Everything you enter stays in your browser. <a href="/about/">About</a> <a href="/glossary/">Glossary</a> <a href="/news/">News</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a> <a href="/embed/">Embed</a></footer>
+<script src="/prop-challenge-simulator/engine.js"></script>
+<script src="/prop-challenge-simulator/ui.js"></script>
+</body></html>

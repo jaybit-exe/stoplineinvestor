@@ -1,0 +1,137 @@
+/* Simulator tokens. Scoped to this page so a later site-wide theme can replace them. */
+body[data-page="prop-sim"]{
+  --sim-bg:#07080a;
+  --sim-elev:#101317;
+  --sim-input:#0c0e12;
+  --sim-ink:#eceae4;
+  --sim-mut:#a8a396;
+  --sim-line:#2c3138;
+  --sim-green:#3ddc84;
+  --sim-red:#ff5d5d;
+  --sim-amber:#e6c15a;
+  --sim-mono:"IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,Menlo,Consolas,monospace;
+  --sim-sans:Figtree,"Figtree Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:var(--sim-bg);
+  --card:var(--sim-elev);
+  --ink:var(--sim-ink);
+  --mut:var(--sim-mut);
+  --line:var(--sim-line);
+  --shadow:transparent;
+  --track:#1a1e24;
+  --field:var(--sim-input);
+  --acc:var(--sim-green);
+  --accink:#07140c;
+  --green:var(--sim-green);
+  --red:var(--sim-red);
+  --yel:var(--sim-amber);
+  --org:var(--sim-amber);
+  --grid:transparent;
+  background:var(--sim-bg);
+  background-image:none;
+  color:var(--sim-ink);
+  font-family:var(--sim-sans);
+}
+html.js body[data-page="prop-sim"] .card{opacity:1;transform:none}
+body[data-page="prop-sim"] h1,
+body[data-page="prop-sim"] h2,
+body[data-page="prop-sim"] .logo{
+  font-family:var(--sim-mono);
+  font-weight:600;
+  letter-spacing:0;
+}
+body[data-page="prop-sim"] .logo::after{background:var(--sim-green);height:3px}
+body[data-page="prop-sim"] .top{background:var(--sim-elev);border-bottom:1px solid var(--sim-line);box-shadow:inset 0 2px 0 var(--sim-green)}
+body[data-page="prop-sim"] .card{border-radius:2px;box-shadow:none;border:1px solid var(--sim-line);background:var(--sim-elev)}
+body[data-page="prop-sim"] .menu .panel{border-radius:2px;box-shadow:none}
+body[data-page="prop-sim"] footer{color:var(--sim-mut)}
+body[data-page="prop-sim"] a{color:var(--sim-green)}
+body[data-page="prop-sim"] nav a,
+body[data-page="prop-sim"] .menu summary,
+body[data-page="prop-sim"] .more a,
+body[data-page="prop-sim"] footer a{color:var(--sim-mut)}
+body[data-page="prop-sim"] nav a.on,
+body[data-page="prop-sim"] nav a:hover,
+body[data-page="prop-sim"] .menu[open] summary,
+body[data-page="prop-sim"] .menu summary:hover{background:var(--sim-green);color:#07140c}
+body[data-page="prop-sim"] .menu .panel a{color:var(--sim-ink)}
+body[data-page="prop-sim"] .menu .panel a.on,
+body[data-page="prop-sim"] .menu .panel a:hover{background:#182018;color:var(--sim-green)}
+
+.sim h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 8px}
+.sim .card h2{margin-top:18px}
+.sim .card h2:first-of-type{margin-top:0}
+.sim tbody th{text-transform:none;letter-spacing:0;font-size:14px;color:var(--sim-ink);font-family:var(--sim-sans);font-weight:700}
+.sim .kicker{font-family:var(--sim-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sim-green);margin:0 0 8px}
+.sim .lead{color:var(--sim-mut);max-width:68ch}
+.sim .disclaimer{border-left:3px solid var(--sim-amber);background:#16140c;color:var(--sim-ink);padding:12px 14px;margin:0 0 16px;font-size:15px}
+.sim .stale{display:none;border:1px solid var(--sim-red);background:#1a0d0d;color:var(--sim-ink);padding:12px 14px;margin:0 0 16px}
+.sim .stale.show{display:block}
+.sim .stale b{color:var(--sim-red)}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sim label{color:var(--sim-mut);font-family:var(--sim-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.sim input[type=number],.sim input[type=text],.sim select{
+  font-family:var(--sim-mono);background:var(--sim-input);color:var(--sim-ink);
+  border:1px solid var(--sim-line);border-radius:2px;padding:12px
+}
+.sim input:focus-visible,.sim select:focus-visible,.sim button:focus-visible,body[data-page="prop-sim"] a:focus-visible{
+  outline:2px solid var(--sim-green);outline-offset:2px
+}
+.sim .full{grid-column:1/-1}
+.sim .seg{display:flex;flex-wrap:wrap;gap:6px}
+.sim .seg button,.sim .unit button{
+  font-family:var(--sim-mono);font-size:13px;font-weight:600;color:var(--sim-ink);
+  background:var(--sim-input);border:1px solid var(--sim-line);border-radius:2px;
+  padding:10px 12px;cursor:pointer
+}
+.sim .seg button[aria-pressed="true"],.sim .unit button[aria-pressed="true"]{
+  background:var(--sim-green);color:#07140c;border-color:var(--sim-green)
+}
+.sim .unit{display:flex;gap:6px;margin-top:6px}
+.sim .check{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-family:var(--sim-sans);font-size:15px;font-weight:500;color:var(--sim-ink)}
+.sim .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--sim-green)}
+.sim .hint{color:var(--sim-mut);font-size:13px;margin:6px 0 0}
+.sim .hint.warn{color:var(--sim-amber)}
+.sim button.go{
+  width:100%;margin-top:14px;font-family:var(--sim-mono);font-weight:600;font-size:16px;
+  background:var(--sim-green);color:#07140c;border:0;border-radius:2px;padding:14px;cursor:pointer
+}
+.sim button.go:disabled{opacity:.55;cursor:progress}
+.sim .progress{height:8px;background:#1a1e24;border:1px solid var(--sim-line);margin-top:10px}
+.sim .progress i{display:block;height:100%;width:0;background:var(--sim-green)}
+.sim .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sim .stat{background:var(--sim-input);border:1px solid var(--sim-line);padding:10px 12px}
+.sim .stat span{display:block;font-family:var(--sim-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--sim-mut)}
+.sim .stat b{font-family:var(--sim-mono);font-size:22px;font-weight:600;color:var(--sim-ink)}
+.sim .stat b.good{color:var(--sim-green)}
+.sim .stat b.bad{color:var(--sim-red)}
+.sim .bars{display:grid;gap:8px;margin-top:8px}
+.sim .bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(80px,2fr) auto;gap:8px;align-items:center;font-size:14px}
+.sim .bar .track{height:10px;background:#1a1e24;border:1px solid var(--sim-line)}
+.sim .bar .track i{display:block;height:100%;background:var(--sim-red)}
+.sim .bar.pass .track i{background:var(--sim-green)}
+.sim .bar .num{font-family:var(--sim-mono);font-size:13px}
+.sim table{width:100%;border-collapse:collapse;font-size:14px}
+.sim th,.sim td{border-bottom:1px solid var(--sim-line);text-align:left;padding:8px 6px;vertical-align:top}
+.sim th{font-family:var(--sim-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--sim-mut);font-weight:600}
+.sim td.num,.sim th.num{text-align:right;font-family:var(--sim-mono);white-space:nowrap}
+.sim tr.mine td{background:#121a14}
+.sim tr.peak td{box-shadow:inset 3px 0 0 var(--sim-green)}
+.sim .src{font-size:13px;color:var(--sim-mut)}
+.sim .flag{border-left:3px solid var(--sim-amber);padding:8px 12px;margin:8px 0 0;color:var(--sim-ink);font-size:14px}
+.sim .rules{width:100%;overflow-x:auto}
+.sim .row-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sim .row-actions button,.sim .ghost{
+  font-family:var(--sim-mono);font-size:13px;background:transparent;color:var(--sim-green);
+  border:1px solid var(--sim-line);border-radius:2px;padding:8px 10px;cursor:pointer
+}
+.sim .prose a{color:var(--sim-green)}
+.sim .hidden{display:none}
+@media (max-width:720px){
+  .sim-grid,.sim .stats{grid-template-columns:1fr}
+  .sim .bar{grid-template-columns:1fr;gap:4px}
+  .sim .stat b{font-size:20px}
+  .sim table{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sim .progress i{transition:none}
+}
