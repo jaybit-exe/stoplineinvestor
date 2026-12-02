@@ -48,6 +48,7 @@ const T=[
 {id:'risk-of-ruin',n:'Risk of ruin simulator',d:'Run 500 simulated trading runs to see how often your plan blows up.',
  x:'<p>Each run plays your win rate, reward-to-risk and risk size over the number of trades you choose, and stops if the account falls by the ruin amount. The survival rate is the share of 500 runs that never hit it.</p><p>Losing streaks happen even with a real edge. Try cutting risk per trade from 2% to 1% and watch survival jump. Results are estimates from your inputs, not predictions.</p>',
  h:()=>ruinForm(),b:()=>bindRuin()},
+{id:'prop-challenge-simulator',n:'Prop firm challenge simulator',d:'See how often a made-up trader with your win rate would pass a published evaluation. Topstep, Apex EOD, Tradeify Select, and Take Profit Trader EOD.'},
 {id:'prop-consistency',n:'Prop firm consistency rule',d:'Check whether your best day breaks a consistency rule, and how much profit fixes it.',
  f:[['t','Total profit so far ($)',3200],['b','Biggest winning day ($)',1100],['r','Consistency limit (%)',30],['e','Exactly at the limit',0,[INCL,STRICT]]],
  c:v=>{if(!(v.t>0&&v.b>0&&v.r>0&&v.r<=100))return NA;const st=v.e===STRICT,pct=v.b/v.t*100,tot=v.b/(v.r/100),at=Math.abs(pct-v.r)<1e-9,ok=st?pct<v.r&&!at:pct<=v.r+1e-9,mt=st?'More than ':'';return[['Best day as % of profit',f(pct)+'%'],['Status',ok?'Within the limit':(at?'Exactly at the limit: not enough':'Over the limit')],['Total profit needed',mt+usd(tot)],['Extra profit to fix it',ok?usd(0):mt+usd(Math.max(0,tot-v.t))]]},
