@@ -9,7 +9,7 @@
 .ntag.new{background:var(--green);color:#fff}
 .ntag.brief{background:var(--red);color:#fff}
 .ntag.cal{background:var(--acc);color:var(--accink)}
-.ncard b,.calbanner b{display:block;font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.2}
+.ncard b,.calbanner b{display:block;font-family:"Satoshi",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;font-size:21px;line-height:1.2}
 .ncard p,.calbanner p{margin-top:6px}
 .calbanner{margin-bottom:8px}
 .nlist{grid-template-columns:1fr}
@@ -24,7 +24,7 @@
 .prose ul.srcs li:last-child{border:0}
 .prose .fine{max-width:68ch}
 .calday h2{font-size:20px}
-.calday td.tm{white-space:nowrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600}
+.calday td.tm{white-space:nowrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600}
 .calday td a{color:var(--acc)}
 .prose td .fine{display:block;margin-top:2px}
 .imp{display:inline-block;min-width:58px;text-align:center;border:2px solid var(--line);border-radius:8px;padding:1px 8px;font-size:13px;font-weight:800}
@@ -55,14 +55,14 @@
 .mkt td.up{color:var(--green);font-weight:800}
 .ntag.tt{background:var(--red);color:#fff}
 .ttbanner{margin-bottom:8px}
-.ttbanner b{display:block;font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.2}
+.ttbanner b{display:block;font-family:"Satoshi",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;font-size:21px;line-height:1.2}
 .ttbanner p{margin-top:6px}
 
 /* Trade Tuesday week-ahead blocks (every edition). Not used on the /news/calendar/ tables. */
 .moves-glance{max-width:68ch;margin:0 0 14px}
 .moves-glance li{margin:6px 0}
 .moveday h2{font-size:20px}
-.moveday td.tm{white-space:nowrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600}
+.moveday td.tm{white-space:nowrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600}
 .moveday td a{color:var(--acc)}
 .moveday + .moveday{margin-top:8px}
 @media (max-width:640px){

@@ -201,7 +201,7 @@ const MENU=document.querySelector('details.menu');
 if(MENU){document.addEventListener('click',e=>{if(!MENU.contains(e.target))MENU.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')MENU.open=false})}
 const PAGE=document.body.dataset.page,CUR=T.find(x=>x.id===PAGE);
 chips();
-if(PAGE==='home')document.getElementById('app').innerHTML=home();
+if(PAGE==='home'&&!document.getElementById('hx'))document.getElementById('app').innerHTML=home();
 else if(CUR)(CUR.f?bindGen(CUR):(CUR.b||bindPos)());
 // Market strip (TradingView ticker tape). Edit symbols here; keep the attribution link in the page.
 const TAPE=[{proName:'AMEX:SPY',title:'SPY'},{proName:'NASDAQ:QQQ',title:'QQQ'},{proName:'AMEX:DIA',title:'DIA'},{proName:'AMEX:GLD',title:'Gold (GLD)'},{proName:'AMEX:USO',title:'Oil (USO)'}];
@@ -211,7 +211,7 @@ const TAPE=[{proName:'AMEX:SPY',title:'SPY'},{proName:'NASDAQ:QQQ',title:'QQQ'},
 let done=false;const go=()=>{if(done)return;done=true;
 const th=document.documentElement.dataset.theme,dark=th==='dark'||(th!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
 const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';s.async=true;
-s.innerHTML=JSON.stringify({symbols:TAPE,showSymbolLogo:false,colorTheme:dark?'dark':'light',isTransparent:true,displayMode:'adaptive',locale:'en'});
+s.innerHTML=JSON.stringify({symbols:TAPE,showSymbolLogo:false,colorTheme:'dark',isTransparent:true,displayMode:'adaptive',locale:'en'});
 box.appendChild(s)};
 const idle=()=>('requestIdleCallback'in window)?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500);
 if(document.readyState==='complete')idle();else window.addEventListener('load',idle,{once:true});
