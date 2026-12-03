@@ -1,0 +1,129 @@
+/* Stopline dark terminal redesign. Loaded only by pages that opt in with <body class="rd">.
+   Tokens use the same palette as the prop challenge simulator (--sim-*) so both share one look.
+   Everything is scoped to body.rd, so pages that do not opt in are unchanged. */
+body.rd{
+  --rd-bg:#07080a;--rd-elev:#101317;--rd-input:#0c0e12;--rd-ink:#eceae4;--rd-mut:#a8a396;--rd-line:#2c3138;--rd-line2:#3a414a;
+  --rd-green:#3ddc84;--rd-red:#ff5d5d;--rd-amber:#e6c15a;--rd-glow:rgba(61,220,132,.10);
+  --rd-mono:"IBM Plex Mono","IBM Plex Mono Fallback",ui-monospace,Menlo,Consolas,monospace;
+  --rd-sans:Figtree,"Figtree Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* map onto the existing variable names so every shared component picks the theme up */
+  --bg:var(--rd-bg);--card:var(--rd-elev);--ink:var(--rd-ink);--mut:var(--rd-mut);--line:var(--rd-line);--shadow:transparent;
+  --track:#1a1e24;--field:var(--rd-input);--acc:var(--rd-green);--accink:#04130a;--green:var(--rd-green);--red:var(--rd-red);--yel:var(--rd-amber);--org:#f0a35a;--grid:rgba(236,234,228,.035);
+  background-color:var(--rd-bg);color:var(--rd-ink);font-family:var(--rd-sans);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;
+  position:relative}
+/* soft green glow at the top, fixed so it costs no layout */
+body.rd::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 420px at 18% -8%,var(--rd-glow),transparent 70%),radial-gradient(700px 380px at 92% 4%,rgba(255,93,93,.05),transparent 70%)}
+body.rd h1,body.rd h2,body.rd .logo,body.rd .sec,body.rd .why b,body.rd .grade{font-family:var(--rd-sans);font-optical-sizing:auto}
+body.rd h1{font-weight:800;letter-spacing:-.035em}
+body.rd h2{letter-spacing:-.015em}
+body.rd ::selection{background:var(--rd-green);color:#04130a}
+
+/* header, nav, footer */
+body.rd .top{background:rgba(7,8,10,.86);border-bottom:1px solid var(--rd-line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+body.rd .logo{font-family:var(--rd-mono);font-weight:600;font-size:21px;letter-spacing:-.04em;color:var(--rd-ink)}
+body.rd .logo::after{content:"";display:inline-block;width:.55em;height:.95em;background:var(--rd-green);margin-left:4px;border-radius:1px;vertical-align:-.12em;box-shadow:0 0 12px rgba(61,220,132,.6)}
+body.rd nav a,body.rd .menu summary{font-family:var(--rd-mono);font-weight:500;font-size:13px;letter-spacing:.02em;border-radius:6px;color:var(--rd-mut);transition:color .15s,background .15s}
+body.rd nav a:hover,body.rd nav a.on,body.rd .menu[open] summary,body.rd .menu summary:hover,body.rd .menu.on summary{background:rgba(61,220,132,.12);color:var(--rd-green)}
+body.rd .menu .panel{background:var(--rd-elev);border:1px solid var(--rd-line2);border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+body.rd .menu .panel a{font-family:var(--rd-sans);font-size:14px;font-weight:600;color:var(--rd-ink);border-radius:6px}
+body.rd .menu .panel a:hover,body.rd .menu .panel a.on{background:rgba(61,220,132,.12);color:var(--rd-green)}
+body.rd .chip,body.rd button.chip{border:1px solid var(--rd-line2);border-radius:6px;background:var(--rd-input);color:var(--rd-ink)}
+body.rd button.chip:hover{background:rgba(61,220,132,.14);color:var(--rd-green)}
+body.rd .tape{background:var(--rd-bg);border-bottom:1px solid var(--rd-line)}
+body.rd .tape .tradingview-widget-copyright,body.rd .tape .tradingview-widget-copyright a{color:var(--rd-mut)}
+body.rd footer{border-top:1px solid var(--rd-line);padding-top:20px;font-family:var(--rd-mono);font-size:12px;color:var(--rd-mut)}
+body.rd footer a{color:var(--rd-ink);text-decoration:none;margin-right:10px;border-bottom:1px solid transparent}
+body.rd footer a:hover,body.rd footer a:focus-visible{color:var(--rd-green);border-bottom-color:var(--rd-green)}
+body.rd a:focus-visible,body.rd input:focus-visible,body.rd select:focus-visible,body.rd button:focus-visible,body.rd summary:focus-visible{outline:2px solid var(--rd-green);outline-offset:2px;border-radius:6px}
+body.rd .skip:focus{background:var(--rd-green);color:#04130a}
+body.rd .lead{color:var(--rd-mut)}
+
+/* cards */
+body.rd .card{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0) 60%),var(--rd-elev);border:1px solid var(--rd-line);border-radius:12px;box-shadow:none;transition:border-color .2s,transform .2s,box-shadow .2s}
+body.rd .card h2{font-family:var(--rd-mono);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--rd-mut)}
+body.rd .tc{position:relative;overflow:hidden}
+body.rd .tc b{font-size:18px;color:var(--rd-ink)}
+body.rd .tc::after{content:"\2192";position:absolute;right:16px;top:14px;font-family:var(--rd-mono);color:var(--rd-mut);transition:transform .2s,color .2s}
+body.rd .tc:hover,body.rd .tc:focus-visible{border-color:rgba(61,220,132,.55);box-shadow:0 0 0 1px rgba(61,220,132,.25),0 10px 30px rgba(61,220,132,.07);transform:translateY(-2px)}
+body.rd .tc:hover::after,body.rd .tc:focus-visible::after{color:var(--rd-green);transform:translateX(4px)}
+body.rd .more a{border-bottom:1px solid var(--rd-line);font-weight:600;color:var(--rd-ink);transition:color .15s,padding-left .15s}
+body.rd .more a:hover,body.rd .more a:focus-visible{color:var(--rd-green);padding-left:6px}
+/* the old fade-in hid every card until scrolled; the redesign reveals below-the-fold content only (see redesign.js) */
+body.rd .js .card,html.js body.rd .card{opacity:1;transform:none}
+body.rd .tc:hover,html.js body.rd .card.in.tc:hover{transform:translateY(-2px)}
+
+/* inputs and buttons */
+body.rd input[type=number],body.rd input[type=text],body.rd select{font-family:var(--rd-mono);font-weight:500;background:var(--rd-input);border:1px solid var(--rd-line2);border-radius:8px;color:var(--rd-ink);transition:border-color .15s,box-shadow .15s}
+body.rd input:hover,body.rd select:hover{border-color:#566069}
+body.rd input:focus,body.rd select:focus{border-color:var(--rd-green);box-shadow:0 0 0 3px rgba(61,220,132,.18);outline:none}
+body.rd label{font-family:var(--rd-mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:500;color:var(--rd-mut)}
+body.rd input[type=range]{accent-color:var(--rd-green)}
+body.rd .btn,body.rd button.lock{border:1px solid var(--rd-green);border-radius:8px;background:var(--rd-green);color:#04130a;box-shadow:0 0 0 0 rgba(61,220,132,0);font-family:var(--rd-sans);font-weight:800;transition:box-shadow .2s,transform .15s,background .15s}
+body.rd .btn:hover,body.rd button.lock:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 28px rgba(61,220,132,.35);background:#5ae89a}
+body.rd .btn.alt{background:transparent;color:var(--rd-ink);border-color:var(--rd-line2)}
+body.rd .btn.alt:hover{border-color:var(--rd-green);color:var(--rd-green);background:rgba(61,220,132,.08);box-shadow:none}
+body.rd button.lock:active,body.rd .btn:active{transform:translateY(1px);box-shadow:none}
+
+/* results */
+body.rd .n,body.rd .stat b,body.rd .zone b{font-family:var(--rd-mono);font-weight:600}
+body.rd .n{color:var(--rd-green);text-shadow:0 0 28px rgba(61,220,132,.35);letter-spacing:-.03em}
+body.rd .stat{background:var(--rd-input);border:1px solid var(--rd-line);border-radius:8px}
+body.rd .stat span{font-family:var(--rd-mono);font-size:12px;letter-spacing:.02em;font-weight:500}
+body.rd .stat b{display:inline-block}
+body.rd .stat b.tick{animation:rd-tick .5s ease-out}
+@keyframes rd-tick{0%{color:var(--rd-green);text-shadow:0 0 14px rgba(61,220,132,.8)}100%{color:inherit;text-shadow:none}}
+body.rd .grade{border:1px solid var(--rd-green);border-radius:12px;background:rgba(61,220,132,.08);color:var(--rd-green);font-family:var(--rd-mono);transform:none;box-shadow:0 0 24px rgba(61,220,132,.18)}
+body.rd .grade.stamp{animation:rd-stamp .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rd-stamp{0%{transform:scale(1.5);opacity:0}100%{transform:none;opacity:1}}
+body.rd .meter{border:1px solid var(--rd-line2);border-radius:6px;height:22px}
+body.rd .meter .mask{background:#14181d}
+body.rd .m{border:1px solid var(--rd-line2);background:var(--rd-input);color:var(--rd-mut)}
+body.rd .ok .m{background:var(--rd-green);border-color:var(--rd-green);color:#04130a}
+body.rd .hint,body.rd .lives,body.rd .u{color:var(--rd-mut)}
+body.rd .hint.warn:not(:empty){color:var(--rd-amber)}
+body.rd .pos{color:var(--rd-green)}body.rd .neg{color:var(--rd-red)}
+body.rd code{background:var(--rd-input);border:1px solid var(--rd-line);color:var(--rd-ink)}
+body.rd .prose a{color:var(--rd-green)}
+body.rd .prose h2{font-family:var(--rd-sans);font-size:22px;text-transform:none;letter-spacing:-.01em;color:var(--rd-ink)}
+body.rd .prose p,body.rd .prose dd{color:#d6d3cb}
+
+/* homepage */
+body.rd .hero{position:relative;isolation:isolate;margin:10px 0 36px;padding:26px 0}
+body.rd .hero h1{font-size:clamp(40px,7vw,72px);line-height:1.02}
+body.rd .hero h1 em{font-style:normal;color:var(--rd-green);text-shadow:0 0 36px rgba(61,220,132,.4)}
+body.rd .eyebrow{font-family:var(--rd-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rd-mut);margin:0 0 14px;display:flex;align-items:center;gap:10px}
+body.rd .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--rd-green);box-shadow:0 0 10px var(--rd-green);animation:rd-pulse 2.2s ease-in-out infinite}
+@keyframes rd-pulse{50%{opacity:.35}}
+body.rd .stopsvg{background:rgba(16,19,23,.8);border:1px solid var(--rd-line2);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 0 1px rgba(61,220,132,.05)}
+body.rd .stopsvg .px{stroke:var(--rd-green);filter:drop-shadow(0 0 6px rgba(61,220,132,.55))}
+body.rd .stopsvg .stop{stroke:var(--rd-red)}
+body.rd .stopsvg .tag{fill:var(--rd-red)}
+body.rd .stopsvg .tagt{fill:#1a0505}
+body.rd .stopsvg .ent{fill:var(--rd-bg);stroke:var(--rd-green)}
+body.rd .stopsvg text{fill:var(--rd-ink)}
+body.rd .bgline{position:absolute;z-index:-1;left:50%;top:0;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;opacity:.55;mask-image:linear-gradient(180deg,#000 30%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent)}
+body.rd .bgline path{fill:none;stroke:var(--rd-green);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:2600;stroke-dashoffset:2600;animation:rd-draw 5s .2s cubic-bezier(.4,0,.2,1) forwards}
+body.rd .bgline path.b{stroke:var(--rd-red);opacity:.5;animation-delay:.9s}
+@keyframes rd-draw{to{stroke-dashoffset:0}}
+/* hero intro: transform-only so text is painted and readable from the first frame (no blocking, no LCP delay) */
+body.rd .hero h1,body.rd .hero .lead,body.rd .hero .cta,body.rd .hero .eyebrow,body.rd .hero .stopsvg{animation:rd-rise .7s cubic-bezier(.2,.7,.2,1) both}
+body.rd .hero .eyebrow{animation-delay:.05s}body.rd .hero h1{animation-delay:.12s}body.rd .hero .lead{animation-delay:.2s}body.rd .hero .cta{animation-delay:.28s}body.rd .hero .stopsvg{animation-delay:.2s}
+@keyframes rd-rise{from{transform:translateY(14px)}to{transform:none}}
+body.rd .why>div{border-left:2px solid var(--rd-green);padding-left:14px}
+body.rd .why b{font-family:var(--rd-mono);font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--rd-ink)}
+body.rd .sec{font-size:13px;font-family:var(--rd-mono);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rd-mut);margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+body.rd .sec::after{content:"";flex:1;height:1px;background:var(--rd-line)}
+
+/* scroll reveal (below the fold only; classes are added by redesign.js, so no JS means everything is simply visible) */
+html.rd-js body.rd .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease-out,transform .5s ease-out}
+html.rd-js body.rd .rv.rv-in{opacity:1;transform:none}
+html.rd-js body.rd .tc.rv.rv-in:hover{transform:translateY(-2px);transition:border-color .2s,transform .2s,box-shadow .2s}
+
+@media (prefers-reduced-motion:reduce){
+  body.rd *,body.rd *::before,body.rd *::after{animation:none!important;transition:none!important}
+  body.rd .bgline path,body.rd .stopsvg .px{stroke-dashoffset:0}
+  html.rd-js body.rd .rv{opacity:1;transform:none}
+}
+@media (max-width:640px){body.rd .logo{font-size:19px}body.rd .hero{padding-top:10px}}
